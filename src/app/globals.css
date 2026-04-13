@@ -1,26 +1,414 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ============================================================
+   TAILWIND V4 THEME — T33 DESIGN TOKENS
+   ============================================================ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #0A0A0A;
+  --color-foreground: #F5F5F0;
+  --color-black: #0A0A0A;
+  --color-void: #111111;
+  --color-charcoal: #1C1C1C;
+  --color-iron: #2E2E2E;
+  --color-ash: #5A5A5A;
+  --color-silver: #A8A8A8;
+  --color-smoke: #E0E0E0;
+  --color-off-white: #F5F5F0;
+  --color-accent: #C9A96E;
+  --color-accent-dark: #A07A42;
+  --color-accent-glow: rgba(201,169,110,0.15);
+  --color-error: #E05C5C;
+  --color-success: #5CE0A0;
+  --color-overlay: rgba(10,10,10,0.72);
+
+  --font-display: 'Cormorant Garamond', 'Playfair Display', serif;
+  --font-body: 'DM Sans', 'Satoshi', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================================
+   ROOT CUSTOM PROPERTIES
+   ============================================================ */
+:root {
+  /* Type Scale (fluid) */
+  --text-hero: clamp(3.5rem, 8vw, 9rem);
+  --text-h1: clamp(2.5rem, 5vw, 6rem);
+  --text-h2: clamp(1.875rem, 3.5vw, 3.5rem);
+  --text-h3: clamp(1.25rem, 2vw, 2rem);
+  --text-h4: clamp(1rem, 1.5vw, 1.375rem);
+  --text-body: clamp(0.9375rem, 1vw, 1.0625rem);
+  --text-small: 0.8125rem;
+  --text-label: 0.6875rem;
+
+  /* Letter Spacing */
+  --tracking-tight: -0.03em;
+  --tracking-normal: -0.01em;
+  --tracking-wide: 0.12em;
+  --tracking-wider: 0.25em;
+
+  /* Line Heights */
+  --leading-tight: 1.05;
+  --leading-snug: 1.2;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.8;
+
+  /* Spacing */
+  --section-padding-y: clamp(5rem, 10vw, 12rem);
+  --section-padding-x: clamp(1.5rem, 6vw, 8rem);
+  --container-max: 1440px;
+  --container-inner: 1200px;
+
+  /* Borders */
+  --border-thin: 1px solid rgba(255,255,255,0.08);
+  --border-accent: 1px solid var(--color-accent);
+
+  /* Shadows */
+  --shadow-card: 0 4px 32px rgba(0,0,0,0.5);
+  --shadow-elevated: 0 8px 64px rgba(0,0,0,0.7);
+  --shadow-glow: 0 0 40px var(--color-accent-glow);
+  --shadow-text: 0 2px 24px rgba(0,0,0,0.8);
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-black);
+  color: var(--color-smoke);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--color-off-white);
+  line-height: var(--leading-snug);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-black);
+}
+
+/* ============================================================
+   GLASSMORPHISM & SURFACE STYLES
+   ============================================================ */
+.glass-surface {
+  background: rgba(17, 17, 17, 0.75);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: var(--border-thin);
+}
+
+.grain-overlay {
+  position: relative;
+}
+
+.grain-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+}
+
+/* ============================================================
+   CUSTOM CURSOR (desktop only)
+   ============================================================ */
+@media (hover: hover) and (pointer: fine) {
+  *, *::before, *::after {
+    cursor: none !important;
+  }
+}
+
+#cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-accent);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+#cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s cubic-bezier(0.16,1,0.3,1),
+              height 0.3s cubic-bezier(0.16,1,0.3,1),
+              background 0.3s ease;
+}
+
+/* ============================================================
+   NAVIGATION STYLES
+   ============================================================ */
+.nav-link {
+  position: relative;
+  text-decoration: none;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 1px;
+  background: var(--color-accent);
+  transition: width 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ============================================================
+   PROJECT CARD HOVER
+   ============================================================ */
+.project-card {
+  overflow: hidden;
+  position: relative;
+}
+
+.project-card__image {
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.project-card:hover .project-card__image {
+  transform: scale(1.06);
+}
+
+.project-card__overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.project-card:hover .project-card__overlay {
+  opacity: 1;
+}
+
+.project-card__meta {
+  transform: translateY(16px);
+  opacity: 0;
+  transition: transform 0.5s ease 0.1s, opacity 0.5s ease 0.1s;
+}
+
+.project-card:hover .project-card__meta {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ============================================================
+   PARTNER LOGO HOVER
+   ============================================================ */
+.partner-logo {
+  filter: grayscale(100%) brightness(0.6);
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+.partner-logo:hover {
+  filter: grayscale(0%) brightness(1);
+  transform: scale(1.05);
+}
+
+/* ============================================================
+   MARQUEE
+   ============================================================ */
+.marquee-track {
+  display: flex;
+  gap: 80px;
+  animation: marquee-scroll 35s linear infinite;
+  width: max-content;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   FORM STYLES (floating labels)
+   ============================================================ */
+.form-field {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.form-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-iron);
+  padding: 1rem 0 0.5rem;
+  color: var(--color-off-white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  outline: none;
+}
+
+.form-input:focus {
+  border-bottom-color: var(--color-accent);
+}
+
+.form-label {
+  position: absolute;
+  top: 1rem;
+  left: 0;
+  font-size: 0.875rem;
+  color: var(--color-ash);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  font-family: var(--font-body);
+}
+
+.form-input:focus + .form-label,
+.form-input:not(:placeholder-shown) + .form-label {
+  top: -0.5rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.form-select {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-iron);
+  padding: 1rem 0 0.5rem;
+  color: var(--color-off-white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  outline: none;
+  appearance: none;
+}
+
+.form-select:focus {
+  border-bottom-color: var(--color-accent);
+}
+
+.form-select option {
+  background: var(--color-void);
+  color: var(--color-off-white);
+}
+
+/* ============================================================
+   PAGE CURTAIN
+   ============================================================ */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  background: var(--color-black);
+  z-index: 9000;
+  pointer-events: none;
+  transform: translateY(-100%);
+}
+
+/* ============================================================
+   SCROLL INDICATOR
+   ============================================================ */
+@keyframes scroll-pulse {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  50% { opacity: 0.4; transform: scaleY(0.6); }
+}
+
+.scroll-indicator-line {
+  animation: scroll-pulse 2s ease-in-out infinite;
+  transform-origin: top;
+}
+
+/* ============================================================
+   SECTION BASE
+   ============================================================ */
+.section {
+  padding: var(--section-padding-y) var(--section-padding-x);
+  position: relative;
+}
+
+.section-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.section-inner {
+  max-width: var(--container-inner);
+  margin: 0 auto;
+}
+
+/* ============================================================
+   MOBILE MENU
+   ============================================================ */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  background: var(--color-black);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.mobile-menu.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ============================================================
+   UTILITY ANIMATIONS
+   ============================================================ */
+.reveal-text,
+.reveal-image {
+  will-change: transform, opacity;
+}
+
+.line-draw {
+  height: 1px;
+  background: var(--color-iron);
+  transform-origin: left center;
+}
+
+/* Smooth transitions for filter */
+.filter-fade {
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
